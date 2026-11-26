@@ -195,6 +195,9 @@ fi
 #JAVA_HOME=~/java/jdk1.8.0_121
 #PATH=$JAVA_HOME/bin:$PATH
 
+# preserve CPU info in logs
+log "INFO" "$(lscpu || true)"
+
 JVM_ARGS="-Dlog4j2.configurationFile=log4j.xml"
 
 if [ "${WORKER_TYPE}" = "member" ]; then
@@ -214,8 +217,8 @@ if [[ -n "${TASKSET}" ]]; then
     WRAPPER="taskset -c ${TASKSET}"
     # avoid network IRQs on cores for the app
     if [[ -f /etc/default/irqbalance ]]; then
-        if ! grep -Fxq "IRQBALANCE_BANNED_CPULIST=${TASKSET}" /etc/default/irqbalance; then
-             echo "irqbalance config not found. Check if network interrupts can interfere with application CPUs or use \`inventory irq_cpus --banned-cpus ${TASKSET}\`"
+        if ! grep -Exq "IRQBALANCE_BANNED_CPULIST=\"?${TASKSET}\"?" /etc/default/irqbalance; then
+             log "WARN" "irqbalance config not found but taskset is configured. Check if network interrupts can interfere with application CPUs or use \`inventory irq_cpus --banned-cpus ${TASKSET}\`"
         fi
     fi
 fi
