@@ -64,7 +64,7 @@
         <mockito.version>5.24.0</mockito.version>
 
         <commons-codec.version>1.23.0</commons-codec.version>
-        <commons-lang.version>3.4</commons-lang.version>
+        <commons-lang.version>3.22.0</commons-lang.version>
         <commons-logging.version>1.1.1</commons-logging.version>
 
         <snakeyaml.version>1.30</snakeyaml.version>
