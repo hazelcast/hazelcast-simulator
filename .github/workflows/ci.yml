@@ -1,6 +1,8 @@
 name: CI - Build, Test, and Push Docker Image
 
 on:
+  schedule:
+    - cron: "0 0 1 * *" # Monthly to refresh dependencies
   push:
     branches: master
     tags: 'v*'
@@ -44,10 +46,10 @@ jobs:
           detached: true
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
         with:
           platforms: ${{ env.DOCKER_PLATFORMS }}
           # Configure Buildx to use the local registry for multi-platform builds
@@ -66,7 +68,7 @@ jobs:
 
       - name: Extract metadata
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ${{ env.IMAGE_NAME }}
           tags: |
@@ -74,7 +76,7 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
 
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -85,7 +87,7 @@ jobs:
           aws-role-to-assume: ${{ vars.AWS_HAZELCAST_OIDC_GITHUB_ACTIONS_ROLE_ARN }}
           
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
@@ -98,7 +100,7 @@ jobs:
 
       - name: Build and push multi-platform image to local registry
         id: multiplatform-build
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: .
           platforms: ${{ env.DOCKER_PLATFORMS }}

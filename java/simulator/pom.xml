@@ -36,7 +36,7 @@
         <dependency>
             <groupId>net.openhft</groupId>
             <artifactId>affinity</artifactId>
-            <version>3.2.2</version>
+            <version>3.23.3</version>
         </dependency>
         <dependency>
             <groupId>net.java.dev.jna</groupId>
@@ -46,7 +46,7 @@
         <dependency>
             <groupId>net.java.dev.jna</groupId>
             <artifactId>jna-platform</artifactId>
-            <version>4.2.1</version>
+            <version>5.19.1</version>
         </dependency>
 
         <dependency>
@@ -125,13 +125,13 @@
         <dependency>
             <groupId>org.openjdk.nashorn</groupId>
             <artifactId>nashorn-core</artifactId>
-            <version>15.4</version>
+            <version>15.7</version>
         </dependency>
 
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-csv</artifactId>
-            <version>1.14.0</version>
+            <version>1.14.1</version>
         </dependency>
     </dependencies>
 
