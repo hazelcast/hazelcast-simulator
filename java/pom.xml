@@ -69,7 +69,7 @@
 
         <snakeyaml.version>1.30</snakeyaml.version>
 
-        <freemarker.version>2.3.29</freemarker.version>
+        <freemarker.version>2.3.35</freemarker.version>
         <gson.version>2.15.0</gson.version>
         <hdr-histogram.version>2.1.12</hdr-histogram.version>
         <jopt.version>5.0.4</jopt.version>
