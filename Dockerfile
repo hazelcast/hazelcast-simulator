@@ -1,4 +1,4 @@
-FROM ubuntu:24.04
+FROM ubuntu:25.10
 
 # Declare build arguments
 ARG PYTHON_VERSION=3.11
