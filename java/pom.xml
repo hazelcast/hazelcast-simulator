@@ -92,7 +92,7 @@
         <maven.gpg.plugin.version>3.2.8</maven.gpg.plugin.version>
 
         <maven.surefire.plugin.version>3.6.1</maven.surefire.plugin.version>
-        <maven.checkstyle.plugin.version>3.3.0</maven.checkstyle.plugin.version>
+        <maven.checkstyle.plugin.version>3.6.0</maven.checkstyle.plugin.version>
         <maven.sonar.plugin.version>5.9.0.7382</maven.sonar.plugin.version>
         <maven.jacoco.plugin.version>0.8.16</maven.jacoco.plugin.version>
 
