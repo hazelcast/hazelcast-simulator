@@ -67,7 +67,7 @@
         <commons-lang.version>3.22.0</commons-lang.version>
         <commons-logging.version>1.1.1</commons-logging.version>
 
-        <snakeyaml.version>1.30</snakeyaml.version>
+        <snakeyaml.version>2.7</snakeyaml.version>
 
         <freemarker.version>2.3.35</freemarker.version>
         <gson.version>2.15.0</gson.version>
