@@ -79,7 +79,7 @@
         <log4j.version>2.26.1</log4j.version>
         <slf4j.version>1.7.21</slf4j.version>
 
-        <activemq.version>5.19.12</activemq.version>
+        <activemq.version>6.4.0</activemq.version>
 
         <disruptor.version>3.4.3</disruptor.version>
 
