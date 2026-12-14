@@ -34,7 +34,7 @@
             <artifactId>simulator</artifactId>
             <version>${project.parent.version}</version>
             <scope>test</scope>
-            <classifier>tests</classifier>
+            <type>test-jar</type>
         </dependency>
     </dependencies>
 
