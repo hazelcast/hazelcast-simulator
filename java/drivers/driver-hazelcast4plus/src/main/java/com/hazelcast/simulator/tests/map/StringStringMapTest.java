@@ -38,6 +38,11 @@ public class StringStringMapTest extends HazelcastTest {
     public int keyCount = 10000;
     public int valueCount = 10000;
     public int keyLength = 10;
+    /**
+     * Length of common prefix for keys as a fraction of {@link #keyLength}.
+     * Must be enough to generate necessary number of unique keys.
+     */
+    public double keyPrefixLength = 0;
     public int valueLength = 10;
     public int minValueLength = valueLength;
     public int maxValueLength = valueLength;
@@ -56,7 +61,8 @@ public class StringStringMapTest extends HazelcastTest {
     @Prepare
     public void prepare() {
         waitClusterSize(logger, targetInstance, minNumberOfMembers);
-        keys = generateStringKeys(keyCount, keyLength, keyLocality, targetInstance);
+        int prefixLength = (int) (keyPrefixLength * keyLength);
+        keys = generateStringKeys("h".repeat(prefixLength), keyCount, keyLength, keyLocality, targetInstance);
         values = generateAsciiStrings(valueCount, minValueLength, maxValueLength);
 
         loadInitialData();
