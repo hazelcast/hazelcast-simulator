@@ -112,6 +112,7 @@ jobs:
           # Only cache for main branch builds to avoid PR cache overhead and branch isolation issues
           cache-from: ${{ github.ref == 'refs/heads/master' && 'type=gha' || '' }}
           cache-to: ${{ github.ref == 'refs/heads/master' && 'type=gha,mode=max' || '' }}
+      - run: docker buildx imagetools inspect ${LOCAL_REGISTRY_IMAGE} --format "{{ json .SBOM }}"
       - name: Run container smoke tests
         id: smoke-tests
         run: |
