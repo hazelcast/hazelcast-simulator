@@ -69,12 +69,16 @@
             <groupId>com.hazelcast</groupId>
             <artifactId>hazelcast</artifactId>
             <version>${hazelcast.version}</version>
+            <!-- Will be resolved against test-specific Hazelcast version at runtime via `conf/install.py` -->
+            <scope>provided</scope>
         </dependency>
 
         <dependency>
             <groupId>com.hazelcast</groupId>
             <artifactId>hazelcast-enterprise</artifactId>
             <version>${hazelcast.version}</version>
+            <!-- Will be resolved against test-specific Hazelcast version at runtime via `conf/install.py` -->
+            <scope>provided</scope>
         </dependency>
 
         <dependency>

@@ -1,76 +1,69 @@
 #!/usr/bin/env python3
 
-import os
 import shutil
+import subprocess
 from pathlib import Path
 
 
 def mvn_clean_install():
-    cwd = os.getcwd()
-    os.chdir("java")
-    exitcode = os.system('mvn clean install -DskipTests')
-    if exitcode != 0:
-        print("Failed to build Simulator due to a Maven build failure.")
-        exit(exitcode)
-    os.chdir(cwd)
+    result = subprocess.run(["mvn", "clean", "install", "-DskipTests"], cwd="java")
+    if result.returncode != 0:
+        raise SystemExit("Failed to build Simulator due to a Maven build failure.")
 
 
 def make_empty_dir(dir):
-    if os.path.isdir(dir):
-        shutil.rmtree(dir)
-    os.mkdir(dir)
+    path = Path(dir)
+    if path.is_dir():
+        shutil.rmtree(path)
+    path.mkdir()
 
 
 mvn_clean_install()
 make_empty_dir("drivers")
 
 # Copy the drivers.
-for driver_dir_name in os.listdir("java/drivers"):
-    src_driver_dir = f"java/drivers/{driver_dir_name}"
-    target_driver_dir = f"drivers/{driver_dir_name}"
-    if not os.path.isdir(src_driver_dir):
+for src_driver in Path("java/drivers").iterdir():
+    if not src_driver.is_dir():
         continue
-    print(src_driver_dir)
-    os.mkdir(f"drivers/{driver_dir_name}")
-    target_dir = f"{src_driver_dir}/target"
 
-    for jar in Path(target_dir).glob("*.jar"):
-        shutil.copy2(jar, target_driver_dir)
+    target_driver = Path("drivers") / src_driver.name
+    target_driver.mkdir()
 
-    if os.path.isdir(f"{src_driver_dir}/conf"):
-        shutil.copytree(f"{src_driver_dir}/conf", f"{target_driver_dir}/conf")
+    for pattern in ("*.jar", "bom.json"):
+        for artifact in (src_driver / "target").glob(pattern):
+            shutil.copy2(artifact, target_driver)
 
-        if os.path.exists(f"{target_driver_dir}/conf/install"):
-            Path(f"{target_driver_dir}/conf/install").chmod(
-                Path(f"{target_driver_dir}/conf/install").stat().st_mode | 0o111
-            )
+    if (src_driver / "conf").is_dir():
+        shutil.copytree(src_driver / "conf", target_driver / "conf")
 
-        if os.path.exists(f"{target_driver_dir}/conf/configure"):
-            Path(f"{target_driver_dir}/conf/configure").chmod(
-                Path(f"{target_driver_dir}/conf/configure").stat().st_mode | 0o111
-            )
+        for name in ("install", "configure"):
+            script = target_driver / "conf" / name
+            if script.exists():
+                script.chmod(script.stat().st_mode | 0o111)
+
+for pattern in ("*.jar", "bom.json"):
+    for artifact in Path("java/drivers/target").glob(pattern):
+        shutil.copy2(artifact, "drivers")
 
 make_empty_dir("lib")
 
-for jar in Path("java/simulator/target").glob("*.jar"):
-    shutil.copy2(jar, "lib")
+for pattern in ("*.jar", "bom.json"):
+    for artifact in Path("java/simulator/target").glob(pattern):
+        shutil.copy2(artifact, "lib")
 
 for file in Path("java/extra").iterdir():
-    shutil.copy2(file, "lib") if file.is_file() else shutil.copytree(file, Path("lib") / file.name)
+    (
+        shutil.copy2(file, "lib")
+        if file.is_file()
+        else shutil.copytree(file, Path("lib") / file.name)
+    )
 
-for jar in Path("drivers/driver-hazelcast4plus").glob("hazelcast-*.jar"):
-    jar.unlink()
-
-shutil.rmtree("drivers/driver-hazelcast4", ignore_errors=True)
-shutil.copytree("drivers/driver-hazelcast4plus", "drivers/driver-hazelcast4")
-
-shutil.rmtree("drivers/driver-hazelcast-enterprise4", ignore_errors=True)
-shutil.copytree("drivers/driver-hazelcast4plus", "drivers/driver-hazelcast-enterprise4")
-
-shutil.rmtree("drivers/driver-hazelcast5", ignore_errors=True)
-shutil.copytree("drivers/driver-hazelcast4plus", "drivers/driver-hazelcast5")
-
-shutil.rmtree("drivers/driver-hazelcast-enterprise5", ignore_errors=True)
-shutil.copytree("drivers/driver-hazelcast4plus", "drivers/driver-hazelcast-enterprise5")
+for driver in (
+    "driver-hazelcast4",
+    "driver-hazelcast-enterprise4",
+    "driver-hazelcast5",
+    "driver-hazelcast-enterprise5",
+):
+    shutil.copytree("drivers/driver-hazelcast4plus", f"drivers/{driver}")
 
 shutil.rmtree("drivers/driver-hazelcast4plus")
