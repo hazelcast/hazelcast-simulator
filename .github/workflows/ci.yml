@@ -105,6 +105,7 @@ jobs:
           context: .
           platforms: ${{ env.DOCKER_PLATFORMS }}
           push: true
+          sbom: true
           tags: ${{ env.LOCAL_REGISTRY_IMAGE }}
           build-args: |
             PYTHON_VERSION=${{ env.PYTHON_VERSION }}
